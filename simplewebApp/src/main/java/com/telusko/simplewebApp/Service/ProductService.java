@@ -24,19 +24,26 @@ public class ProductService {
     }
 
     public Product getProductById(int prodId) {
-        return repo.findById(prodId).orElse(new Product(null, null, prodId));
+        return repo.findById(prodId).orElse(new Product(prodId,"Unknown", 0));
     }
 
     public void addProduct(Product prod) {
         repo.save(prod);
     }
 
-    public void updateProduct(Product prod) {
-        repo.save(prod);
+    public void updateProduct(int prodId, Product prod) {
+        if (repo.existsById(prodId)) {
+            Product existingProduct = repo.findById(prodId).orElseThrow(() -> new RuntimeException("Product not found"));
+            existingProduct.setProdName(prod.getProdName());
+            existingProduct.setProdPrice(prod.getProdPrice());
+            repo.save(existingProduct);
+        } else {
+            throw new RuntimeException("Product not found with id " + prodId);
+        }
     }
+
 
     public void deleteProduct(int prodId) {
         repo.deleteById(prodId);
 }
 }
-

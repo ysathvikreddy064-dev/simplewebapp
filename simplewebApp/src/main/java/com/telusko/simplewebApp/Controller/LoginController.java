@@ -6,6 +6,6 @@ import org.springframework.web.bind.annotation.RestController;
 public class LoginController {
     @RequestMapping("/login")
         public String login(){
-            return "Login page";
+            return "This is Login page  where you should have your email id and password for login purpose";
         }
     }

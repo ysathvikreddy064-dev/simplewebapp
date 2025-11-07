@@ -8,5 +8,7 @@ import com.telusko.simplewebApp.Model.Product;
 @Repository
 public interface ProductRepo extends JpaRepository<Product, Integer> {
 
+    void save(int prod);
+
 
 }
